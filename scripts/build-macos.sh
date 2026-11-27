@@ -35,7 +35,12 @@ if [ "$DMG" = 1 ]; then
   STAGE="$(mktemp -d)"
   cp -R "$APP" "$STAGE/"
   ln -s /Applications "$STAGE/Applications"
-  hdiutil create -volname "Treehemoth" -srcfolder "$STAGE" -ov -format UDZO "$DMG_PATH" >/dev/null
+  # hdiutil occasionally fails with "Resource busy" (e.g. on CI) – retry a few times
+  for i in 1 2 3 4 5; do
+    hdiutil create -volname "Treehemoth" -srcfolder "$STAGE" -ov -format UDZO "$DMG_PATH" >/dev/null && break
+    [ "$i" = 5 ] && c_fail "hdiutil failed"
+    c_warn "hdiutil failed, retrying ($i)…"; sleep 3
+  done
   rm -rf "$STAGE"
   c_info "DMG: $DMG_PATH"
 fi

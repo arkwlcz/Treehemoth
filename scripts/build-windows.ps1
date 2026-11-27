@@ -50,7 +50,16 @@ Info 'Running backend tests'
 go test ./internal/...
 if ($LASTEXITCODE -ne 0) { Fail 'Backend tests failed' }
 
-$wargs = @('build', '-clean', '-platform', "windows/$Arch", '-trimpath', '-webview2', $WebView2, '-ldflags', $ldflags)
+# Generate JS bindings natively for this machine, then build with -skipbindings.
+# Otherwise cross-arch builds (e.g. arm64 on an amd64 PC) fail with
+# "wailsbindings: exec format error".
+$env:GOOS = (go env GOHOSTOS).Trim()
+$env:GOARCH = (go env GOHOSTARCH).Trim()
+Info "Generating JS bindings ($($env:GOOS)/$($env:GOARCH))"
+wails generate module
+if ($LASTEXITCODE -ne 0) { Fail 'wails generate module failed' }
+
+$wargs = @('build', '-clean', '-skipbindings', '-platform', "windows/$Arch", '-trimpath', '-webview2', $WebView2, '-ldflags', $ldflags)
 if ($Installer) {
   Require makensis 'Install NSIS from https://nsis.sourceforge.io/ and add it to PATH.'
   $wargs += '-nsis'

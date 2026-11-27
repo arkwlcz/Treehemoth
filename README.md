@@ -75,6 +75,21 @@ A plain `go run .` does not work – Wails requires build tags.
 
 Backend tests: `go test ./internal/...`.
 
+## Releases & CI
+
+- **CI** (`.github/workflows/ci.yml`) – every push and pull request runs `go vet`, the backend tests and a full Linux build.
+- **Release** (`.github/workflows/release.yml`) – publishing a new version:
+  ```bash
+  ./scripts/bump-version.sh 1.1.0      # updates wails.json, main.go, package.json, README titles
+  git commit -am "Release v1.1.0"
+  git push
+  ```
+  When the version in `wails.json` changes on `main` and tag `v1.1.0` does not exist yet, GitHub Actions builds
+  macOS (universal `.dmg` + `.zip`), Windows (amd64 installer + portable amd64/arm64 `.exe`) and Linux (amd64/arm64
+  `.tar.gz`), creates the tag and publishes a GitHub Release with the files and `SHA256SUMS.txt`.
+  A version with a suffix (e.g. `1.2.0-beta.1`) is published as a pre-release.
+  The workflow can also be started manually: *Actions → Release → Run workflow*.
+
 ## Architecture
 
 ```
