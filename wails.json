@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Treehemoth",
+  "outputfilename": "Treehemoth",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "Treehemoth"
+  },
+  "info": {
+    "companyName": "Treehemoth",
+    "productName": "Treehemoth File Explorer",
+    "productVersion": "1.0.0",
+    "copyright": "",
+    "comments": "Explorer for huge XML and JSON files"
+  }
+}

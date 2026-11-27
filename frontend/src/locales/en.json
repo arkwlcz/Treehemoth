@@ -1,0 +1,476 @@
+{
+  "app": {
+    "name": "Treehemoth",
+    "fullName": "Treehemoth File Explorer",
+    "tagline": "Explore, query and edit huge XML and JSON files"
+  },
+  "nav": {
+    "open": "Open",
+    "save": "Save",
+    "saveAs": "Save as…",
+    "close": "Close file",
+    "language": "Language",
+    "theme": "Toggle light / dark theme",
+    "about": "About",
+    "paste": "Explore clipboard",
+    "tools": "Tools"
+  },
+  "welcome": {
+    "title": "Open a file to start",
+    "text": "Treehemoth maps the file into memory, so even multi-gigabyte XML and JSON files open instantly.",
+    "open": "Open file…",
+    "drop": "…or drop a file anywhere in this window",
+    "recent": "Recent files",
+    "noRecent": "No recent files yet",
+    "clearRecent": "Clear list",
+    "formats": "Supported formats",
+    "paste": "Explore clipboard",
+    "pasteHint": "Copy JSON or XML anywhere and explore it without saving a file.",
+    "toolsTitle": "Tools"
+  },
+  "tree": {
+    "title": "Explorer",
+    "collapseAll": "Collapse all",
+    "loadMore": "Show next {count}",
+    "loadMoreOf": "Show next {count} ({remaining} remaining)",
+    "loadEarlier": "Show previous items",
+    "loading": "Loading…",
+    "empty": "(empty)",
+    "items": "{count} items"
+  },
+  "tabs": {
+    "node": "Node",
+    "search": "Search",
+    "query": "Query builder",
+    "changes": "Changes"
+  },
+  "kind": {
+    "document": "document",
+    "object": "object",
+    "array": "array",
+    "string": "string",
+    "number": "number",
+    "bool": "boolean",
+    "null": "null",
+    "element": "element"
+  },
+  "node": {
+    "nothing": "Select a node in the explorer on the left.",
+    "path": "Path",
+    "copyPath": "Copy path",
+    "copied": "Copied to clipboard",
+    "size": "Size",
+    "offset": "Byte range",
+    "index": "Index",
+    "children": "Children",
+    "countChildren": "Count children",
+    "childCount": "{count} children",
+    "attributes": "Attributes",
+    "attrName": "Name",
+    "attrValue": "Value",
+    "value": "Value",
+    "valueTruncated": "Value truncated to 1 MB.",
+    "content": "Content",
+    "raw": "Raw",
+    "pretty": "Formatted",
+    "withChanges": "With changes",
+    "loadMoreContent": "Load more ({loaded} of {total})",
+    "prettyTooLarge": "Node is too large to format; showing raw content.",
+    "buildQuery": "Build query from this node",
+    "searchInside": "Search inside",
+    "childrenPreview": "First {count} children",
+    "colName": "Name",
+    "colType": "Type",
+    "colValue": "Value / preview",
+    "colSize": "Size",
+    "hasPending": "This node has pending changes. Save to apply them.",
+    "copy": "Copy"
+  },
+  "actions": {
+    "editValue": "Edit value",
+    "rename": "Rename",
+    "editRaw": "Edit source",
+    "appendChild": "Add child",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "queued": "Change queued. Use Save to write it to disk."
+  },
+  "edit": {
+    "valueTitle": "Edit value of {name}",
+    "valueType": "Type",
+    "type": {
+      "string": "Text (string)",
+      "number": "Number",
+      "bool": "Boolean",
+      "null": "Null",
+      "text": "Text"
+    },
+    "value": "Value",
+    "renameTitle": "Rename {name}",
+    "newName": "New name",
+    "rawTitle": "Edit source of {name}",
+    "rawHint": "The fragment is validated before it is accepted.",
+    "appendTitle": "Add child to {name}",
+    "childName": "Name / key",
+    "childRawJson": "Value (JSON)",
+    "childRawXml": "Element source (optional — leave empty to create an empty element)",
+    "deleteTitle": "Delete {name}?",
+    "deleteText": "The node and everything inside it will be removed when you save the file.",
+    "tooLarge": "Node is too large to edit as source."
+  },
+  "search": {
+    "placeholder": "Text or regular expression…",
+    "run": "Search",
+    "caseSensitive": "Match case",
+    "wholeWord": "Whole words",
+    "regex": "Regular expression",
+    "limit": "Limit",
+    "results": "{count} results in {ms} ms",
+    "truncated": "Result limit reached — refine the search or raise the limit.",
+    "none": "Nothing found.",
+    "line": "line {line}",
+    "hint": "Searches the raw bytes of the whole file. Click a result to reveal it in the tree."
+  },
+  "query": {
+    "expression": "Expression",
+    "language": {
+      "xpath": "XPath",
+      "jsonpath": "JSONPath"
+    },
+    "run": "Run",
+    "limit": "Limit",
+    "steps": "Path steps",
+    "stepsHint": "Build the path by clicking — the expression is generated for you.",
+    "addStep": "Add step",
+    "fromNode": "Use selected node",
+    "exactPositions": "Keep exact positions",
+    "clear": "Clear",
+    "axis": {
+      "child": "child  /",
+      "desc": "anywhere below  //"
+    },
+    "name": "Name",
+    "anyName": "any (*)",
+    "arrayItems": "(array items)",
+    "index": "Position",
+    "anyIndex": "any",
+    "indexHint": "0 = first",
+    "conditions": "Conditions",
+    "addCondition": "Add condition",
+    "field": "Field",
+    "fieldSelf": "(own value)",
+    "op": {
+      "eq": "equals",
+      "ne": "not equals",
+      "lt": "less than",
+      "le": "less or equal",
+      "gt": "greater than",
+      "ge": "greater or equal",
+      "contains": "contains",
+      "starts": "starts with",
+      "regex": "matches regex",
+      "exists": "exists",
+      "notexists": "does not exist"
+    },
+    "valuePh": "value",
+    "fields": "Fields to extract",
+    "fieldsHint": "Pick fields to get a table instead of whole nodes.",
+    "suggest": "Suggest fields",
+    "customField": "Custom field path, e.g. address/city or @id",
+    "add": "Add",
+    "noFields": "No fields selected — whole nodes will be listed.",
+    "resultsNodes": "Nodes",
+    "resultsTable": "Table",
+    "results": "{count} matches in {ms} ms",
+    "truncated": "Limit reached — results are incomplete.",
+    "none": "No matches.",
+    "exportCsv": "Export CSV",
+    "exportJson": "Export JSON",
+    "exportNodes": "Export matched nodes",
+    "exported": "Saved to {path}",
+    "manual": "Expression edited manually — the builder will overwrite it when you change a step.",
+    "jsonIndexIgnored": "In JSONPath a step cannot have both conditions and a position; the position is ignored.",
+    "help": "Syntax help",
+    "helpXpath": "Examples: /catalog/item, //item[@id='2'], //item[price > 10]/name, //name[contains(., 'abc')], /a/b[last()]",
+    "helpJsonpath": "Examples: $.store.book[*].title, $..price, $.items[?(@.price < 10 && @.tags)], $.items[-1], $..[?(@.name =~ /^abc/i)]"
+  },
+  "changes": {
+    "title": "Pending changes",
+    "empty": "No pending changes. Edits are kept here until you save the file.",
+    "revert": "Revert",
+    "revertAll": "Revert all",
+    "save": "Save",
+    "saveAs": "Save as…",
+    "note": "The tree still shows the original file until the changes are saved.",
+    "op": {
+      "setValue": "Value changed: {target}",
+      "rename": "Renamed: {target}",
+      "delete": "Deleted: {target}",
+      "editRaw": "Source edited: {target}",
+      "appendChild": "Child added to: {target}"
+    },
+    "saved": "File saved.",
+    "at": "at byte {offset}"
+  },
+  "status": {
+    "ready": "Ready",
+    "opening": "Opening {name}…",
+    "opened": "Opened {name} in {ms} ms",
+    "working": "Working…",
+    "cancel": "Cancel",
+    "op": {
+      "search": "Searching…",
+      "query": "Evaluating query…",
+      "count": "Counting children…",
+      "save": "Saving…"
+    }
+  },
+  "dialog": {
+    "open": {
+      "title": "Open file"
+    },
+    "save": {
+      "title": "Save as"
+    },
+    "filter": {
+      "supported": "Supported files",
+      "all": "All files"
+    },
+    "unsaved": {
+      "title": "Unsaved changes",
+      "message": "There are unsaved changes. Quit and discard them?",
+      "quit": "Quit",
+      "openOther": "There are unsaved changes. Open another file and discard them?"
+    },
+    "cancel": "Cancel"
+  },
+  "errors": {
+    "generic": "Error: {detail}",
+    "file": {
+      "open": "Cannot open file: {detail}",
+      "isDir": "This is a folder, not a file.",
+      "tooLarge": "The file is too large for this platform.",
+      "mmap": "Cannot map file into memory: {detail}",
+      "unknownFormat": "Unrecognised file format.",
+      "write": "Cannot write file: {detail}"
+    },
+    "doc": {
+      "none": "No file is open."
+    },
+    "node": {
+      "invalid": "Node is no longer valid."
+    },
+    "job": {
+      "cancelled": "Operation cancelled."
+    },
+    "pretty": {
+      "tooLarge": "Node is too large to format."
+    },
+    "json": {
+      "syntax": "JSON syntax error at byte {offset}.",
+      "unterminatedString": "Unterminated string at byte {offset}.",
+      "unterminatedContainer": "Unclosed object/array starting at byte {offset}.",
+      "unexpectedEnd": "Unexpected end of data at byte {offset}.",
+      "unexpectedChar": "Unexpected character at byte {offset}.",
+      "expectedKey": "Expected a key at byte {offset}.",
+      "expectedColon": "Expected ':' at byte {offset}.",
+      "invalid": "Invalid JSON: {detail}"
+    },
+    "xml": {
+      "unterminatedAttr": "Unterminated attribute value at byte {offset}.",
+      "unterminatedTag": "Unterminated tag at byte {offset}.",
+      "unterminatedMarkup": "Unterminated comment / CDATA / declaration at byte {offset}.",
+      "unterminatedElement": "Element <{name}> at byte {offset} is not closed."
+    },
+    "query": {
+      "empty": "Enter an expression.",
+      "syntax": "Syntax error in expression.",
+      "unknownLanguage": "Unknown query language.",
+      "unclosedBracket": "Unclosed bracket.",
+      "emptyStep": "Empty step in path.",
+      "attrStep": "Attributes cannot be a path step — use a condition [@name] or a field @name.",
+      "badIndex": "Invalid position {index}.",
+      "badFunction": "Invalid function call: {expr}",
+      "emptyPredicate": "Empty condition.",
+      "badRegex": "Invalid regular expression: {detail}",
+      "unsupported": "Unsupported syntax: {expr}",
+      "expectedAt": "Filter fields must start with @: {expr}"
+    },
+    "search": {
+      "empty": "Enter text to search for.",
+      "badRegex": "Invalid regular expression: {detail}"
+    },
+    "edit": {
+      "unsupported": "This format cannot be edited.",
+      "notScalar": "Only simple values can be edited this way. Use “Edit source”.",
+      "invalidNumber": "“{value}” is not a valid number.",
+      "invalidBool": "Enter true or false.",
+      "invalidType": "Unknown value type.",
+      "cannotRename": "This node has no name to change.",
+      "cannotDelete": "This node cannot be deleted.",
+      "invalidJson": "Invalid JSON: {detail}",
+      "invalidXml": "Invalid XML: {detail}",
+      "xmlTextOutside": "Text outside of an element is not allowed.",
+      "xmlSingleRoot": "The fragment must contain exactly one element.",
+      "invalidName": "“{name}” is not a valid name.",
+      "nameRequired": "A name is required.",
+      "notContainer": "Children can only be added to objects and arrays.",
+      "conflict": "This change overlaps another pending change (#{id}). Revert it first or save."
+    },
+    "clipboard": {
+      "empty": "The clipboard / text is empty.",
+      "unknownFormat": "The text is neither JSON nor XML.",
+      "read": "Cannot read the clipboard: {detail}",
+      "write": "Cannot write to the clipboard: {detail}"
+    },
+    "tools": {
+      "invalidJson": "Invalid JSON – line {line}, column {column}: {detail}",
+      "invalidXml": "Invalid XML – line {line}, column {column}: {detail}",
+      "bcryptCost": "Cost must be between {min} and {max}.",
+      "bcryptTooLong": "Text is {bytes} bytes; bcrypt accepts at most 72 bytes.",
+      "bcryptFailed": "Hashing failed: {detail}",
+      "bcryptBadHash": "This is not a valid bcrypt hash: {detail}",
+      "jwtFormat": "A JWT must have 3 parts separated by dots.",
+      "jwtHeader": "Invalid token header: {detail}",
+      "jwtSignature": "Invalid signature encoding: {detail}",
+      "jwtNone": "The token is not signed (alg \"none\").",
+      "jwtNoKey": "Enter a secret or public key.",
+      "jwtAlg": "Unsupported algorithm {alg}.",
+      "jwtBadKey": "Invalid key: {detail}",
+      "jwtPrivateKey": "This is a private key – paste the PUBLIC key.",
+      "jwtKeyType": "The key type does not match algorithm {alg}."
+    }
+  },
+  "clipboard": {
+    "docName": "Clipboard",
+    "chip": "not saved"
+  },
+  "menu": {
+    "file": "File",
+    "open": "Open…",
+    "openClipboard": "Explore clipboard",
+    "save": "Save",
+    "saveAs": "Save as…",
+    "close": "Close file",
+    "quit": "Quit",
+    "tools": "Tools",
+    "toolJson": "JSON beautifier / validator",
+    "toolXml": "XML beautifier / validator",
+    "toolJwt": "JWT viewer",
+    "toolBcrypt": "Bcrypt generator",
+    "help": "Help",
+    "about": "About Treehemoth"
+  },
+  "about": {
+    "title": "About",
+    "version": "Version {version}",
+    "text": "Explore, query and edit huge XML and JSON files.",
+    "close": "Close",
+    "madeWith": "With {heart} from {author}"
+  },
+  "tools": {
+    "title": "Tools",
+    "tab": {
+      "json": "JSON",
+      "xml": "XML",
+      "jwt": "JWT",
+      "bcrypt": "Bcrypt"
+    },
+    "beautify": "Beautify",
+    "minify": "Minify",
+    "validate": "Validate",
+    "indent": "Indent",
+    "indent2": "2 spaces",
+    "indent4": "4 spaces",
+    "indentTab": "Tab",
+    "paste": "Paste",
+    "copy": "Copy",
+    "clear": "Clear",
+    "explore": "Explore in tree",
+    "placeholderJson": "Paste or type JSON (JSON Lines also supported)…",
+    "placeholderXml": "Paste or type XML…",
+    "validJson": "Valid JSON",
+    "validXml": "Well-formed XML",
+    "values": "{count} top-level values",
+    "elements": "{count} elements",
+    "rootKind": "root: {root}",
+    "errorAt": "Line {line}, column {column}: {detail}",
+    "goto": "Show",
+    "empty": "Nothing to check yet.",
+    "chars": "{size}",
+    "pastedJson": "Pasted JSON",
+    "pastedXml": "Pasted XML",
+    "done": "Done",
+    "jwt": {
+      "placeholder": "Paste a JWT token (eyJ…)",
+      "header": "Header",
+      "payload": "Payload",
+      "signature": "Signature",
+      "claims": "Claims",
+      "claim": "Claim",
+      "value": "Value",
+      "meaning": "Meaning",
+      "alg": "Algorithm",
+      "status": {
+        "valid": "Valid until {date}",
+        "expired": "Expired {rel}",
+        "notYet": "Not valid before {date}",
+        "noExp": "No expiry (exp)"
+      },
+      "err": {
+        "parts": "A JWT must have 3 parts separated by dots (found {count}).",
+        "jwe": "This is an encrypted token (JWE) – its content cannot be shown without the key.",
+        "decode": "Cannot decode the {part}: {detail}"
+      },
+      "verify": "Verify signature",
+      "secret": "Secret",
+      "publicKey": "Public key or certificate (PEM)",
+      "secretB64": "Secret is base64 encoded",
+      "verifyBtn": "Verify",
+      "sigValid": "Signature is valid",
+      "sigInvalid": "Signature does NOT match",
+      "hint": "Decoding happens locally — the token never leaves your computer.",
+      "c": {
+        "iss": "Issuer",
+        "sub": "Subject",
+        "aud": "Audience",
+        "exp": "Expiration time",
+        "nbf": "Not before",
+        "iat": "Issued at",
+        "jti": "JWT ID",
+        "name": "Full name",
+        "email": "E-mail",
+        "scope": "Scope",
+        "roles": "Roles",
+        "azp": "Authorized party",
+        "auth_time": "Authentication time",
+        "nonce": "Nonce",
+        "sid": "Session ID",
+        "typ": "Type",
+        "alg": "Algorithm",
+        "kid": "Key ID"
+      }
+    },
+    "bcrypt": {
+      "generate": "Generate hash",
+      "text": "Text to hash",
+      "show": "Show / hide",
+      "bytes": "{count} / 72 bytes",
+      "tooLong": "bcrypt uses at most 72 bytes of input.",
+      "cost": "Cost (rounds = 2^cost)",
+      "costOption": "{cost} — {rounds} rounds",
+      "costDefault": "default",
+      "costHint": "Each step doubles the time. 10–12 is typical for passwords; above 14 it may take many seconds.",
+      "run": "Generate",
+      "result": "Hash",
+      "took": "Generated in {ms} ms (cost {cost})",
+      "verify": "Verify hash",
+      "hash": "Bcrypt hash",
+      "check": "Check",
+      "match": "Match (cost {cost}, {ms} ms)",
+      "noMatch": "Does NOT match (cost {cost})",
+      "useResult": "Use generated hash"
+    }
+  }
+}

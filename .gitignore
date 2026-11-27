@@ -1,0 +1,8 @@
+# build outputs (publish them as GitHub Releases, not in the repo)
+build/bin/
+build/dist/
+frontend/node_modules/
+frontend/dist/
+frontend/wailsjs/
+*.tmh-saving
+.DS_Store

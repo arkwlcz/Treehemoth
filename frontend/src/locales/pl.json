@@ -1,0 +1,476 @@
+{
+  "app": {
+    "name": "Treehemoth",
+    "fullName": "Treehemoth File Explorer",
+    "tagline": "Przeglądaj, przeszukuj i edytuj ogromne pliki XML i JSON"
+  },
+  "nav": {
+    "open": "Otwórz",
+    "save": "Zapisz",
+    "saveAs": "Zapisz jako…",
+    "close": "Zamknij plik",
+    "language": "Język",
+    "theme": "Przełącz motyw jasny / ciemny",
+    "about": "O programie",
+    "paste": "Eksploruj schowek",
+    "tools": "Narzędzia"
+  },
+  "welcome": {
+    "title": "Otwórz plik, aby zacząć",
+    "text": "Treehemoth mapuje plik do pamięci, więc nawet wielogigabajtowe pliki XML i JSON otwierają się natychmiast.",
+    "open": "Otwórz plik…",
+    "drop": "…albo upuść plik w dowolnym miejscu okna",
+    "recent": "Ostatnie pliki",
+    "noRecent": "Brak ostatnio otwieranych plików",
+    "clearRecent": "Wyczyść listę",
+    "formats": "Obsługiwane formaty",
+    "paste": "Eksploruj schowek",
+    "pasteHint": "Skopiuj JSON lub XML z dowolnego miejsca i eksploruj go bez zapisywania pliku.",
+    "toolsTitle": "Narzędzia"
+  },
+  "tree": {
+    "title": "Eksplorator",
+    "collapseAll": "Zwiń wszystko",
+    "loadMore": "Pokaż kolejne {count}",
+    "loadMoreOf": "Pokaż kolejne {count} (pozostało {remaining})",
+    "loadEarlier": "Pokaż wcześniejsze elementy",
+    "loading": "Wczytywanie…",
+    "empty": "(pusty)",
+    "items": "{count} elem."
+  },
+  "tabs": {
+    "node": "Węzeł",
+    "search": "Wyszukiwanie",
+    "query": "Kreator zapytań",
+    "changes": "Zmiany"
+  },
+  "kind": {
+    "document": "dokument",
+    "object": "obiekt",
+    "array": "tablica",
+    "string": "tekst",
+    "number": "liczba",
+    "bool": "logiczna",
+    "null": "null",
+    "element": "element"
+  },
+  "node": {
+    "nothing": "Wybierz węzeł w eksploratorze po lewej stronie.",
+    "path": "Ścieżka",
+    "copyPath": "Kopiuj ścieżkę",
+    "copied": "Skopiowano do schowka",
+    "size": "Rozmiar",
+    "offset": "Zakres bajtów",
+    "index": "Indeks",
+    "children": "Dzieci",
+    "countChildren": "Policz dzieci",
+    "childCount": "Liczba dzieci: {count}",
+    "attributes": "Atrybuty",
+    "attrName": "Nazwa",
+    "attrValue": "Wartość",
+    "value": "Wartość",
+    "valueTruncated": "Wartość obcięta do 1 MB.",
+    "content": "Zawartość",
+    "raw": "Surowa",
+    "pretty": "Sformatowana",
+    "withChanges": "Ze zmianami",
+    "loadMoreContent": "Wczytaj więcej ({loaded} z {total})",
+    "prettyTooLarge": "Węzeł jest zbyt duży do sformatowania — pokazuję surową zawartość.",
+    "buildQuery": "Zbuduj zapytanie od tego węzła",
+    "searchInside": "Szukaj wewnątrz",
+    "childrenPreview": "Pierwsze {count} dzieci",
+    "colName": "Nazwa",
+    "colType": "Typ",
+    "colValue": "Wartość / podgląd",
+    "colSize": "Rozmiar",
+    "hasPending": "Ten węzeł ma oczekujące zmiany. Zapisz plik, aby je zastosować.",
+    "copy": "Kopiuj"
+  },
+  "actions": {
+    "editValue": "Edytuj wartość",
+    "rename": "Zmień nazwę",
+    "editRaw": "Edytuj źródło",
+    "appendChild": "Dodaj dziecko",
+    "delete": "Usuń",
+    "cancel": "Anuluj",
+    "apply": "Zastosuj",
+    "queued": "Zmiana dodana do kolejki. Użyj „Zapisz”, aby zapisać ją na dysku."
+  },
+  "edit": {
+    "valueTitle": "Edycja wartości: {name}",
+    "valueType": "Typ",
+    "type": {
+      "string": "Tekst (string)",
+      "number": "Liczba",
+      "bool": "Wartość logiczna",
+      "null": "Null",
+      "text": "Tekst"
+    },
+    "value": "Wartość",
+    "renameTitle": "Zmiana nazwy: {name}",
+    "newName": "Nowa nazwa",
+    "rawTitle": "Edycja źródła: {name}",
+    "rawHint": "Fragment jest sprawdzany przed zaakceptowaniem.",
+    "appendTitle": "Dodaj dziecko do: {name}",
+    "childName": "Nazwa / klucz",
+    "childRawJson": "Wartość (JSON)",
+    "childRawXml": "Źródło elementu (opcjonalnie — puste utworzy pusty element)",
+    "deleteTitle": "Usunąć {name}?",
+    "deleteText": "Węzeł wraz z całą zawartością zostanie usunięty przy zapisie pliku.",
+    "tooLarge": "Węzeł jest zbyt duży do edycji źródła."
+  },
+  "search": {
+    "placeholder": "Tekst lub wyrażenie regularne…",
+    "run": "Szukaj",
+    "caseSensitive": "Uwzględniaj wielkość liter",
+    "wholeWord": "Całe słowa",
+    "regex": "Wyrażenie regularne",
+    "limit": "Limit",
+    "results": "Wyników: {count} w {ms} ms",
+    "truncated": "Osiągnięto limit wyników — zawęź wyszukiwanie lub zwiększ limit.",
+    "none": "Nic nie znaleziono.",
+    "line": "wiersz {line}",
+    "hint": "Przeszukuje surowe bajty całego pliku. Kliknij wynik, aby pokazać go w drzewie."
+  },
+  "query": {
+    "expression": "Wyrażenie",
+    "language": {
+      "xpath": "XPath",
+      "jsonpath": "JSONPath"
+    },
+    "run": "Wykonaj",
+    "limit": "Limit",
+    "steps": "Kroki ścieżki",
+    "stepsHint": "Zbuduj ścieżkę klikając — wyrażenie wygeneruje się samo.",
+    "addStep": "Dodaj krok",
+    "fromNode": "Użyj wybranego węzła",
+    "exactPositions": "Zachowaj dokładne pozycje",
+    "clear": "Wyczyść",
+    "axis": {
+      "child": "dziecko  /",
+      "desc": "gdziekolwiek niżej  //"
+    },
+    "name": "Nazwa",
+    "anyName": "dowolna (*)",
+    "arrayItems": "(elementy tablicy)",
+    "index": "Pozycja",
+    "anyIndex": "dowolna",
+    "indexHint": "0 = pierwszy",
+    "conditions": "Warunki",
+    "addCondition": "Dodaj warunek",
+    "field": "Pole",
+    "fieldSelf": "(własna wartość)",
+    "op": {
+      "eq": "równe",
+      "ne": "różne od",
+      "lt": "mniejsze niż",
+      "le": "mniejsze lub równe",
+      "gt": "większe niż",
+      "ge": "większe lub równe",
+      "contains": "zawiera",
+      "starts": "zaczyna się od",
+      "regex": "pasuje do regex",
+      "exists": "istnieje",
+      "notexists": "nie istnieje"
+    },
+    "valuePh": "wartość",
+    "fields": "Pola do wyciągnięcia",
+    "fieldsHint": "Wybierz pola, aby dostać tabelę zamiast całych węzłów.",
+    "suggest": "Podpowiedz pola",
+    "customField": "Własna ścieżka pola, np. adres/miasto lub @id",
+    "add": "Dodaj",
+    "noFields": "Nie wybrano pól — zostaną wylistowane całe węzły.",
+    "resultsNodes": "Węzły",
+    "resultsTable": "Tabela",
+    "results": "Dopasowań: {count} w {ms} ms",
+    "truncated": "Osiągnięto limit — wyniki są niepełne.",
+    "none": "Brak dopasowań.",
+    "exportCsv": "Eksport CSV",
+    "exportJson": "Eksport JSON",
+    "exportNodes": "Eksportuj dopasowane węzły",
+    "exported": "Zapisano: {path}",
+    "manual": "Wyrażenie zmieniono ręcznie — kreator nadpisze je po zmianie kroku.",
+    "jsonIndexIgnored": "W JSONPath krok nie może mieć jednocześnie warunków i pozycji; pozycja zostanie pominięta.",
+    "help": "Pomoc składni",
+    "helpXpath": "Przykłady: /catalog/item, //item[@id='2'], //item[price > 10]/name, //name[contains(., 'abc')], /a/b[last()]",
+    "helpJsonpath": "Przykłady: $.store.book[*].title, $..price, $.items[?(@.price < 10 && @.tags)], $.items[-1], $..[?(@.name =~ /^abc/i)]"
+  },
+  "changes": {
+    "title": "Oczekujące zmiany",
+    "empty": "Brak oczekujących zmian. Edycje są tu przechowywane do momentu zapisu pliku.",
+    "revert": "Cofnij",
+    "revertAll": "Cofnij wszystkie",
+    "save": "Zapisz",
+    "saveAs": "Zapisz jako…",
+    "note": "Drzewo pokazuje oryginalny plik, dopóki zmiany nie zostaną zapisane.",
+    "op": {
+      "setValue": "Zmieniono wartość: {target}",
+      "rename": "Zmieniono nazwę: {target}",
+      "delete": "Usunięto: {target}",
+      "editRaw": "Edytowano źródło: {target}",
+      "appendChild": "Dodano dziecko do: {target}"
+    },
+    "saved": "Plik zapisany.",
+    "at": "bajt {offset}"
+  },
+  "status": {
+    "ready": "Gotowy",
+    "opening": "Otwieranie {name}…",
+    "opened": "Otwarto {name} w {ms} ms",
+    "working": "Przetwarzanie…",
+    "cancel": "Anuluj",
+    "op": {
+      "search": "Wyszukiwanie…",
+      "query": "Wykonywanie zapytania…",
+      "count": "Liczenie dzieci…",
+      "save": "Zapisywanie…"
+    }
+  },
+  "dialog": {
+    "open": {
+      "title": "Otwórz plik"
+    },
+    "save": {
+      "title": "Zapisz jako"
+    },
+    "filter": {
+      "supported": "Obsługiwane pliki",
+      "all": "Wszystkie pliki"
+    },
+    "unsaved": {
+      "title": "Niezapisane zmiany",
+      "message": "Masz niezapisane zmiany. Zamknąć program i je odrzucić?",
+      "quit": "Zamknij",
+      "openOther": "Masz niezapisane zmiany. Otworzyć inny plik i je odrzucić?"
+    },
+    "cancel": "Anuluj"
+  },
+  "errors": {
+    "generic": "Błąd: {detail}",
+    "file": {
+      "open": "Nie można otworzyć pliku: {detail}",
+      "isDir": "To jest folder, a nie plik.",
+      "tooLarge": "Plik jest zbyt duży dla tej platformy.",
+      "mmap": "Nie można zmapować pliku do pamięci: {detail}",
+      "unknownFormat": "Nierozpoznany format pliku.",
+      "write": "Nie można zapisać pliku: {detail}"
+    },
+    "doc": {
+      "none": "Żaden plik nie jest otwarty."
+    },
+    "node": {
+      "invalid": "Węzeł jest już nieaktualny."
+    },
+    "job": {
+      "cancelled": "Operacja anulowana."
+    },
+    "pretty": {
+      "tooLarge": "Węzeł jest zbyt duży do sformatowania."
+    },
+    "json": {
+      "syntax": "Błąd składni JSON w bajcie {offset}.",
+      "unterminatedString": "Niezamknięty tekst w bajcie {offset}.",
+      "unterminatedContainer": "Niezamknięty obiekt/tablica od bajtu {offset}.",
+      "unexpectedEnd": "Nieoczekiwany koniec danych w bajcie {offset}.",
+      "unexpectedChar": "Nieoczekiwany znak w bajcie {offset}.",
+      "expectedKey": "Oczekiwano klucza w bajcie {offset}.",
+      "expectedColon": "Oczekiwano „:” w bajcie {offset}.",
+      "invalid": "Niepoprawny JSON: {detail}"
+    },
+    "xml": {
+      "unterminatedAttr": "Niezamknięta wartość atrybutu w bajcie {offset}.",
+      "unterminatedTag": "Niezamknięty znacznik w bajcie {offset}.",
+      "unterminatedMarkup": "Niezamknięty komentarz / CDATA / deklaracja w bajcie {offset}.",
+      "unterminatedElement": "Element <{name}> z bajtu {offset} nie jest zamknięty."
+    },
+    "query": {
+      "empty": "Wpisz wyrażenie.",
+      "syntax": "Błąd składni wyrażenia.",
+      "unknownLanguage": "Nieznany język zapytań.",
+      "unclosedBracket": "Niezamknięty nawias.",
+      "emptyStep": "Pusty krok ścieżki.",
+      "attrStep": "Atrybut nie może być krokiem ścieżki — użyj warunku [@nazwa] lub pola @nazwa.",
+      "badIndex": "Niepoprawna pozycja {index}.",
+      "badFunction": "Niepoprawne wywołanie funkcji: {expr}",
+      "emptyPredicate": "Pusty warunek.",
+      "badRegex": "Niepoprawne wyrażenie regularne: {detail}",
+      "unsupported": "Nieobsługiwana składnia: {expr}",
+      "expectedAt": "Pola w filtrze muszą zaczynać się od @: {expr}"
+    },
+    "search": {
+      "empty": "Wpisz szukany tekst.",
+      "badRegex": "Niepoprawne wyrażenie regularne: {detail}"
+    },
+    "edit": {
+      "unsupported": "Tego formatu nie można edytować.",
+      "notScalar": "W ten sposób można edytować tylko proste wartości. Użyj „Edytuj źródło”.",
+      "invalidNumber": "„{value}” nie jest poprawną liczbą.",
+      "invalidBool": "Wpisz true lub false.",
+      "invalidType": "Nieznany typ wartości.",
+      "cannotRename": "Ten węzeł nie ma nazwy do zmiany.",
+      "cannotDelete": "Tego węzła nie można usunąć.",
+      "invalidJson": "Niepoprawny JSON: {detail}",
+      "invalidXml": "Niepoprawny XML: {detail}",
+      "xmlTextOutside": "Tekst poza elementem jest niedozwolony.",
+      "xmlSingleRoot": "Fragment musi zawierać dokładnie jeden element.",
+      "invalidName": "„{name}” nie jest poprawną nazwą.",
+      "nameRequired": "Nazwa jest wymagana.",
+      "notContainer": "Dzieci można dodawać tylko do obiektów i tablic.",
+      "conflict": "Ta zmiana nakłada się na inną oczekującą zmianę (#{id}). Cofnij ją lub zapisz plik."
+    },
+    "clipboard": {
+      "empty": "Schowek / tekst jest pusty.",
+      "unknownFormat": "Tekst nie jest ani JSON-em, ani XML-em.",
+      "read": "Nie można odczytać schowka: {detail}",
+      "write": "Nie można zapisać do schowka: {detail}"
+    },
+    "tools": {
+      "invalidJson": "Niepoprawny JSON – wiersz {line}, kolumna {column}: {detail}",
+      "invalidXml": "Niepoprawny XML – wiersz {line}, kolumna {column}: {detail}",
+      "bcryptCost": "Koszt musi mieścić się w zakresie {min}–{max}.",
+      "bcryptTooLong": "Tekst ma {bytes} bajtów; bcrypt przyjmuje maksymalnie 72 bajty.",
+      "bcryptFailed": "Haszowanie nie powiodło się: {detail}",
+      "bcryptBadHash": "To nie jest poprawny hash bcrypt: {detail}",
+      "jwtFormat": "Token JWT musi mieć 3 części oddzielone kropkami.",
+      "jwtHeader": "Niepoprawny nagłówek tokenu: {detail}",
+      "jwtSignature": "Niepoprawne kodowanie podpisu: {detail}",
+      "jwtNone": "Token nie jest podpisany (alg „none”).",
+      "jwtNoKey": "Podaj sekret lub klucz publiczny.",
+      "jwtAlg": "Nieobsługiwany algorytm {alg}.",
+      "jwtBadKey": "Niepoprawny klucz: {detail}",
+      "jwtPrivateKey": "To klucz prywatny – wklej klucz PUBLICZNY.",
+      "jwtKeyType": "Typ klucza nie pasuje do algorytmu {alg}."
+    }
+  },
+  "clipboard": {
+    "docName": "Schowek",
+    "chip": "niezapisany"
+  },
+  "menu": {
+    "file": "Plik",
+    "open": "Otwórz…",
+    "openClipboard": "Eksploruj schowek",
+    "save": "Zapisz",
+    "saveAs": "Zapisz jako…",
+    "close": "Zamknij plik",
+    "quit": "Zakończ",
+    "tools": "Narzędzia",
+    "toolJson": "JSON – formatowanie / walidacja",
+    "toolXml": "XML – formatowanie / walidacja",
+    "toolJwt": "Podgląd JWT",
+    "toolBcrypt": "Generator bcrypt",
+    "help": "Pomoc",
+    "about": "O programie Treehemoth"
+  },
+  "about": {
+    "title": "O programie",
+    "version": "Wersja {version}",
+    "text": "Przeglądanie, przeszukiwanie i edycja ogromnych plików XML i JSON.",
+    "close": "Zamknij",
+    "madeWith": "With {heart} from {author}"
+  },
+  "tools": {
+    "title": "Narzędzia",
+    "tab": {
+      "json": "JSON",
+      "xml": "XML",
+      "jwt": "JWT",
+      "bcrypt": "Bcrypt"
+    },
+    "beautify": "Formatuj",
+    "minify": "Minifikuj",
+    "validate": "Waliduj",
+    "indent": "Wcięcie",
+    "indent2": "2 spacje",
+    "indent4": "4 spacje",
+    "indentTab": "Tabulator",
+    "paste": "Wklej",
+    "copy": "Kopiuj",
+    "clear": "Wyczyść",
+    "explore": "Eksploruj w drzewie",
+    "placeholderJson": "Wklej lub wpisz JSON (obsługiwane też JSON Lines)…",
+    "placeholderXml": "Wklej lub wpisz XML…",
+    "validJson": "Poprawny JSON",
+    "validXml": "Poprawny (well-formed) XML",
+    "values": "wartości najwyższego poziomu: {count}",
+    "elements": "elementów: {count}",
+    "rootKind": "korzeń: {root}",
+    "errorAt": "Wiersz {line}, kolumna {column}: {detail}",
+    "goto": "Pokaż",
+    "empty": "Na razie nie ma czego sprawdzać.",
+    "chars": "{size}",
+    "pastedJson": "Wklejony JSON",
+    "pastedXml": "Wklejony XML",
+    "done": "Gotowe",
+    "jwt": {
+      "placeholder": "Wklej token JWT (eyJ…)",
+      "header": "Nagłówek",
+      "payload": "Dane (payload)",
+      "signature": "Podpis",
+      "claims": "Oświadczenia (claims)",
+      "claim": "Claim",
+      "value": "Wartość",
+      "meaning": "Znaczenie",
+      "alg": "Algorytm",
+      "status": {
+        "valid": "Ważny do {date}",
+        "expired": "Wygasł {rel}",
+        "notYet": "Nieważny przed {date}",
+        "noExp": "Bez daty wygaśnięcia (exp)"
+      },
+      "err": {
+        "parts": "Token JWT musi mieć 3 części oddzielone kropkami (znaleziono {count}).",
+        "jwe": "To token szyfrowany (JWE) – bez klucza nie da się pokazać zawartości.",
+        "decode": "Nie można zdekodować części „{part}”: {detail}"
+      },
+      "verify": "Weryfikacja podpisu",
+      "secret": "Sekret",
+      "publicKey": "Klucz publiczny lub certyfikat (PEM)",
+      "secretB64": "Sekret jest zakodowany w base64",
+      "verifyBtn": "Weryfikuj",
+      "sigValid": "Podpis jest poprawny",
+      "sigInvalid": "Podpis NIE pasuje",
+      "hint": "Dekodowanie odbywa się lokalnie — token nie opuszcza Twojego komputera.",
+      "c": {
+        "iss": "Wystawca",
+        "sub": "Podmiot",
+        "aud": "Odbiorca",
+        "exp": "Czas wygaśnięcia",
+        "nbf": "Ważny od",
+        "iat": "Wystawiony",
+        "jti": "Identyfikator tokenu",
+        "name": "Imię i nazwisko",
+        "email": "E-mail",
+        "scope": "Zakres uprawnień",
+        "roles": "Role",
+        "azp": "Strona autoryzowana",
+        "auth_time": "Czas uwierzytelnienia",
+        "nonce": "Nonce",
+        "sid": "Identyfikator sesji",
+        "typ": "Typ",
+        "alg": "Algorytm",
+        "kid": "Identyfikator klucza"
+      }
+    },
+    "bcrypt": {
+      "generate": "Generowanie hasha",
+      "text": "Tekst do zahaszowania",
+      "show": "Pokaż / ukryj",
+      "bytes": "{count} / 72 bajtów",
+      "tooLong": "bcrypt wykorzystuje maksymalnie 72 bajty wejścia.",
+      "cost": "Koszt (przebiegi = 2^koszt)",
+      "costOption": "{cost} — {rounds} przebiegów",
+      "costDefault": "domyślny",
+      "costHint": "Każdy krok podwaja czas. Dla haseł typowo 10–12; powyżej 14 może to trwać wiele sekund.",
+      "run": "Generuj",
+      "result": "Hash",
+      "took": "Wygenerowano w {ms} ms (koszt {cost})",
+      "verify": "Weryfikacja hasha",
+      "hash": "Hash bcrypt",
+      "check": "Sprawdź",
+      "match": "Zgodny (koszt {cost}, {ms} ms)",
+      "noMatch": "NIEzgodny (koszt {cost})",
+      "useResult": "Użyj wygenerowanego hasha"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treehemoth File Explorer</title>
+</head>
+<body>
+  <div id="app" class="d-flex flex-column vh-100">
+    <!-- Top bar -->
+    <nav class="navbar navbar-expand app-navbar px-3 py-2" data-bs-theme="dark" style="--wails-draggable: drag">
+      <a class="navbar-brand d-flex align-items-center gap-2 me-4" href="#" id="brand">
+        <span class="brand-mark"><i class="bi bi-tree-fill"></i></span>
+        <span class="fw-semibold">Treehemoth</span>
+        <span class="brand-sub d-none d-lg-inline">File Explorer</span>
+      </a>
+      <div class="btn-toolbar gap-2" style="--wails-draggable: no-drag">
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-light" id="btnOpen"><i class="bi bi-folder2-open me-1"></i><span data-i18n="nav.open">Open</span></button>
+          <button class="btn btn-outline-light" id="btnPaste" data-i18n-title="nav.paste"><i class="bi bi-clipboard-plus"></i></button>
+          <button class="btn btn-outline-light" id="btnSave" disabled>
+            <i class="bi bi-save me-1"></i><span data-i18n="nav.save">Save</span>
+            <span class="badge rounded-pill text-bg-warning ms-1 d-none" id="saveBadge">0</span>
+          </button>
+          <button class="btn btn-outline-light" id="btnSaveAs" disabled data-i18n-title="nav.saveAs"><i class="bi bi-save2"></i></button>
+          <button class="btn btn-outline-light" id="btnClose" disabled data-i18n-title="nav.close"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="dropdown">
+          <button class="btn btn-sm btn-outline-light dropdown-toggle" data-bs-toggle="dropdown" id="toolsBtn">
+            <i class="bi bi-tools me-1"></i><span data-i18n="nav.tools">Tools</span>
+          </button>
+          <ul class="dropdown-menu">
+            <li><button class="dropdown-item" data-tool="json"><i class="bi bi-braces me-2 text-primary"></i><span data-i18n="menu.toolJson"></span></button></li>
+            <li><button class="dropdown-item" data-tool="xml"><i class="bi bi-code-slash me-2 text-primary"></i><span data-i18n="menu.toolXml"></span></button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item" data-tool="jwt"><i class="bi bi-key me-2 text-warning"></i><span data-i18n="menu.toolJwt"></span></button></li>
+            <li><button class="dropdown-item" data-tool="bcrypt"><i class="bi bi-shield-lock me-2 text-success"></i><span data-i18n="menu.toolBcrypt"></span></button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item" id="btnAbout"><i class="bi bi-info-circle me-2 text-secondary"></i><span data-i18n="menu.about"></span></button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="file-chip ms-3 d-none" id="fileChip" style="--wails-draggable: no-drag">
+        <span class="badge text-bg-light" id="fileFormat">JSON</span>
+        <span class="file-name text-truncate" id="fileName"></span>
+        <span class="file-size" id="fileSize"></span>
+      </div>
+      <div class="ms-auto d-flex align-items-center gap-2" style="--wails-draggable: no-drag">
+        <div class="dropdown">
+          <button class="btn btn-sm btn-outline-light dropdown-toggle" data-bs-toggle="dropdown" id="langBtn" data-i18n-title="nav.language">
+            <i class="bi bi-translate me-1"></i><span id="langLabel">EN</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" id="langMenu"></ul>
+        </div>
+        <button class="btn btn-sm btn-outline-light" id="btnTheme" data-i18n-title="nav.theme"><i class="bi bi-moon-stars"></i></button>
+      </div>
+    </nav>
+
+    <!-- Workspace -->
+    <div class="d-flex flex-grow-1 overflow-hidden position-relative" id="workspace">
+      <aside id="sidebar" class="d-flex flex-column border-end bg-body-tertiary">
+        <div class="sidebar-header d-flex align-items-center px-3 py-2 border-bottom">
+          <i class="bi bi-diagram-3 me-2 text-body-secondary"></i>
+          <span class="fw-semibold small text-uppercase text-body-secondary" data-i18n="tree.title">Explorer</span>
+          <button class="btn btn-sm btn-link text-body-secondary ms-auto p-0" id="btnCollapse" data-i18n-title="tree.collapseAll"><i class="bi bi-arrows-collapse"></i></button>
+        </div>
+        <div id="tree" class="flex-grow-1 overflow-auto py-1" tabindex="0"></div>
+      </aside>
+      <div id="splitter" role="separator" aria-orientation="vertical"></div>
+
+      <main class="flex-grow-1 d-flex flex-column overflow-hidden" id="main">
+        <ul class="nav nav-tabs px-3 pt-2 main-tabs" role="tablist" id="mainTabs">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#paneNode" type="button" id="tabNode"><i class="bi bi-card-list me-1"></i><span data-i18n="tabs.node">Node</span></button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#paneSearch" type="button" id="tabSearch"><i class="bi bi-search me-1"></i><span data-i18n="tabs.search">Search</span></button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#paneQuery" type="button" id="tabQuery"><i class="bi bi-funnel me-1"></i><span data-i18n="tabs.query">Query builder</span></button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#paneChanges" type="button" id="tabChanges"><i class="bi bi-pencil-square me-1"></i><span data-i18n="tabs.changes">Changes</span>
+            <span class="badge rounded-pill text-bg-warning ms-1 d-none" id="changesBadge">0</span></button></li>
+        </ul>
+        <div class="tab-content flex-grow-1 overflow-auto">
+          <div class="tab-pane fade show active p-3" id="paneNode" role="tabpanel"></div>
+          <div class="tab-pane fade p-3" id="paneSearch" role="tabpanel"></div>
+          <div class="tab-pane fade p-3" id="paneQuery" role="tabpanel"></div>
+          <div class="tab-pane fade p-3" id="paneChanges" role="tabpanel"></div>
+        </div>
+      </main>
+
+      <!-- Welcome -->
+      <div id="welcome" class="welcome d-flex align-items-center justify-content-center">
+        <div class="card welcome-card shadow border-0">
+          <div class="card-body p-4 p-lg-5">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="welcome-mark"><i class="bi bi-tree-fill"></i></span>
+              <div>
+                <h3 class="mb-0">Treehemoth File Explorer</h3>
+                <div class="text-body-secondary" data-i18n="app.tagline"></div>
+              </div>
+            </div>
+            <h5 class="mt-4" data-i18n="welcome.title"></h5>
+            <p class="text-body-secondary" data-i18n="welcome.text"></p>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-primary btn-lg" id="btnOpenWelcome"><i class="bi bi-folder2-open me-2"></i><span data-i18n="welcome.open"></span></button>
+              <button class="btn btn-outline-primary btn-lg" id="btnPasteWelcome"><i class="bi bi-clipboard-plus me-2"></i><span data-i18n="welcome.paste"></span></button>
+            </div>
+            <div class="small text-body-secondary mt-2"><i class="bi bi-download me-1"></i><span data-i18n="welcome.drop"></span></div>
+            <div class="small text-body-secondary"><i class="bi bi-clipboard me-1"></i><span data-i18n="welcome.pasteHint"></span></div>
+            <div class="mt-4">
+              <div class="d-flex align-items-center mb-2">
+                <h6 class="mb-0 text-uppercase small text-body-secondary" data-i18n="welcome.recent"></h6>
+                <button class="btn btn-sm btn-link ms-auto p-0" id="btnClearRecent" data-i18n="welcome.clearRecent"></button>
+              </div>
+              <div class="list-group" id="recentList"></div>
+            </div>
+            <div class="mt-4">
+              <h6 class="mb-2 text-uppercase small text-body-secondary" data-i18n="welcome.toolsTitle"></h6>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-secondary" data-tool="json"><i class="bi bi-braces me-1"></i><span data-i18n="menu.toolJson"></span></button>
+                <button class="btn btn-sm btn-outline-secondary" data-tool="xml"><i class="bi bi-code-slash me-1"></i><span data-i18n="menu.toolXml"></span></button>
+                <button class="btn btn-sm btn-outline-secondary" data-tool="jwt"><i class="bi bi-key me-1"></i><span data-i18n="menu.toolJwt"></span></button>
+                <button class="btn btn-sm btn-outline-secondary" data-tool="bcrypt"><i class="bi bi-shield-lock me-1"></i><span data-i18n="menu.toolBcrypt"></span></button>
+              </div>
+            </div>
+            <div class="mt-4 small text-body-secondary"><span data-i18n="welcome.formats"></span>: <span id="formatList"></span></div>
+          </div>
+        </div>
+      </div>
+      <div id="dropOverlay" class="drop-overlay d-none"><div><i class="bi bi-file-earmark-arrow-down display-3"></i></div></div>
+    </div>
+
+    <!-- Status bar -->
+    <footer class="statusbar border-top px-3 d-flex align-items-center gap-3 small">
+      <span id="statusText" class="text-body-secondary text-truncate flex-grow-1" data-i18n="status.ready">Ready</span>
+      <div class="d-flex align-items-center gap-2 d-none" id="busyBox">
+        <span id="busyText" class="text-body-secondary"></span>
+        <div class="progress" style="width: 160px; height: 6px;">
+          <div class="progress-bar progress-bar-striped progress-bar-animated" id="busyBar" style="width: 100%"></div>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary py-0" id="btnCancel"><i class="bi bi-stop-circle me-1"></i><span data-i18n="status.cancel">Cancel</span></button>
+      </div>
+      <span class="text-body-secondary" id="statusVersion"></span>
+      <a href="https://github.com/arkwlcz" class="author-link text-body-secondary text-decoration-none" id="authorLink"></a>
+    </footer>
+  </div>
+
+  <!-- Shared modal -->
+  <div class="modal fade" id="appModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body"></div>
+        <div class="modal-footer"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Tools window -->
+  <div class="modal fade" id="toolModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-lg-down">
+      <div class="modal-content tool-content">
+        <div class="modal-header gap-3 flex-wrap">
+          <h5 class="modal-title d-flex align-items-center gap-2"></h5>
+          <div class="tool-header-nav"></div>
+          <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
