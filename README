@@ -1,6 +1,6 @@
 # Treehemoth File Explorer 1.0.0
 
-**English** · [Polski](README_PL.md)
+**English** · [Polski](README_PL)
 
 A desktop application (Go + Wails + Bootstrap 5) for browsing, searching and editing **huge** XML and JSON files
 (including JSON Lines / NDJSON). The user interface is available in English and Polish.
