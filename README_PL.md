@@ -1,4 +1,4 @@
-# Treehemoth File Explorer 1.0.0
+# Treehemoth File Explorer 1.0.1
 
 [English](README.md) · **Polski**
 
