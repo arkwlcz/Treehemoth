@@ -55,7 +55,7 @@ wykonują `go mod tidy`, uruchamiają testy backendu i budują aplikację. Wynik
 | System | Polecenie | Dodatkowe wymagania |
 |---|---|---|
 | macOS | `./scripts/build-macos.sh` (universal) · `arm64` · `amd64` · `--dmg` | Xcode CLT: `xcode-select --install` |
-| Linux | `./scripts/build-linux.sh` · `--tar` (archiwum z plikiem .desktop) | `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev` (lub `-4.0-dev`) |
+| Linux | `./scripts/build-linux.sh` · `--tar` (archiwum z plikiem .desktop) · `--deb` (paczka Debian / Ubuntu / Mint) | `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev` (lub `-4.0-dev`) |
 | Windows (na Windows) | `scripts\build-windows.bat` lub `powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1 [-Arch arm64] [-Installer]` | opcjonalnie NSIS dla instalatora |
 | Windows (z macOS/Linux) | `./scripts/build-windows.sh [amd64\|arm64] [--nsis]` | – (Windows nie wymaga CGO) |
 | Wszystko naraz | `./scripts/build-all.sh` – bieżący system + Windows, artefakty w `build/dist/` | |
@@ -76,6 +76,12 @@ Zwykłe `go run .` nie zadziała – Wails wymaga tagów kompilacji.
 
 Testy backendu: `go test ./internal/...`.
 
+## Instalacja na Debianie / Ubuntu / Linux Mint
+
+Pobierz `treehemoth_<wersja>_amd64.deb` z [Releases](https://github.com/arkwlcz/Treehemoth/releases) i kliknij go dwukrotnie
+albo wykonaj `sudo apt install ./treehemoth_<wersja>_amd64.deb`. Aplikacja pojawi się w menu aplikacji oraz w *Otwórz za pomocą*
+dla plików JSON / XML. Odinstalowanie: `sudo apt remove treehemoth`.
+
 ## Wydania i CI
 
 - **CI** (`.github/workflows/ci.yml`) – każdy push i pull request uruchamia `go vet`, testy backendu i pełny build pod Linuksa.
@@ -87,7 +93,7 @@ Testy backendu: `go test ./internal/...`.
   ```
   Gdy na `main` zmieni się wersja w `wails.json`, a tag `v1.1.0` jeszcze nie istnieje, GitHub Actions buduje
   macOS (universal `.dmg` + `.zip`), Windows (instalator amd64 + przenośne `.exe` amd64/arm64) i Linux
-  (`.tar.gz` amd64/arm64), zakłada tag i publikuje GitHub Release z plikami oraz `SHA256SUMS.txt`.
+  (`.deb` + `.tar.gz` amd64/arm64), zakłada tag i publikuje GitHub Release z plikami oraz `SHA256SUMS.txt`.
   Wersja z sufiksem (np. `1.2.0-beta.1`) jest publikowana jako pre-release.
   Workflow można też uruchomić ręcznie: *Actions → Release → Run workflow*.
 

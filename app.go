@@ -42,8 +42,9 @@ type App struct {
 	jobMu     sync.Mutex
 	jobCancel context.CancelFunc
 
-	uiMu sync.RWMutex
-	ui   map[string]string
+	uiMu   sync.RWMutex
+	ui     map[string]string
+	uiLang string // language of the strings in ui (and of the native menu)
 
 	startupFile string
 
@@ -55,7 +56,8 @@ type App struct {
 
 // NewApp creates the application.
 func NewApp() *App {
-	a := &App{edits: &edit.Session{}, ui: map[string]string{}}
+	lang := detectLanguage()
+	a := &App{edits: &edit.Session{}, ui: loadLocale(lang), uiLang: lang}
 	if len(os.Args) > 1 {
 		if st, err := os.Stat(os.Args[1]); err == nil && !st.IsDir() {
 			a.startupFile = os.Args[1]
@@ -99,11 +101,29 @@ func (a *App) beforeClose(ctx context.Context) bool {
 // ---------- UI strings for native dialogs (supplied from frontend locale files)
 
 // SetUIStrings receives translated strings used by native dialogs.
+// The "_lang" entry carries the selected UI language; it is remembered so that
+// the next start builds the native menu in that language right away.
 func (a *App) SetUIStrings(m map[string]string) {
+	lang := m["_lang"]
 	a.uiMu.Lock()
-	a.ui = m
+	changed := false
+	if supportedLanguages[lang] {
+		changed = lang != a.uiLang
+		a.ui = loadLocale(lang)
+		a.uiLang = lang
+	}
+	for k, v := range m {
+		if k != "_lang" && v != "" {
+			a.ui[k] = v
+		}
+	}
 	a.uiMu.Unlock()
-	a.refreshMenu()
+	if supportedLanguages[lang] {
+		saveLanguage(lang)
+	}
+	if changed {
+		a.refreshMenu()
+	}
 }
 
 func (a *App) str(key, def string) string {

@@ -72,5 +72,5 @@ export function nativeStrings() {
     'menu.file', 'menu.open', 'menu.openClipboard', 'menu.save', 'menu.saveAs', 'menu.close', 'menu.quit',
     'menu.tools', 'menu.toolJson', 'menu.toolXml', 'menu.toolJwt', 'menu.toolBcrypt', 'menu.help', 'menu.about',
   ];
-  return Object.fromEntries(keys.map((k) => [k, t(k)]));
+  return { _lang: current, ...Object.fromEntries(keys.map((k) => [k, t(k)])) };
 }

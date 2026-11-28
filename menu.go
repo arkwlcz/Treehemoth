@@ -59,8 +59,13 @@ func (a *App) buildMenu() *menu.Menu {
 	return m
 }
 
+// refreshMenu rebuilds the menu after a language change. Not on Linux: Wails v2
+// does not tear down the old GTK menu (stale signal handlers, GTK calls off the
+// main thread) and clicking an item then crashes the app. There the menu is
+// built once at startup in the saved/system language; a language switch is
+// applied to the menu on the next start.
 func (a *App) refreshMenu() {
-	if a.ctx == nil {
+	if a.ctx == nil || runtime.GOOS == "linux" {
 		return
 	}
 	wruntime.MenuSetApplicationMenu(a.ctx, a.buildMenu())

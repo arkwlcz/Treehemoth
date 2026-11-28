@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Treehemoth File Explorer
+GenericName=XML / JSON Explorer
+GenericName[pl]=Przeglądarka XML / JSON
+Comment=Explore, query and edit huge XML and JSON files
+Comment[pl]=Przeglądanie, przeszukiwanie i edycja ogromnych plików XML i JSON
+Exec=treehemoth %f
+TryExec=treehemoth
+Icon=treehemoth
+Terminal=false
+Categories=Development;Utility;TextEditor;
+Keywords=json;xml;jsonpath;xpath;viewer;editor;jwt;bcrypt;
+MimeType=application/json;application/x-ndjson;application/geo+json;application/xml;text/xml;
+StartupNotify=true
+StartupWMClass=Treehemoth

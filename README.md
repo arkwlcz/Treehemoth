@@ -54,7 +54,7 @@ if needed, run `go mod tidy` and the backend tests, then build the application. 
 | Platform | Command | Additional requirements |
 |---|---|---|
 | macOS | `./scripts/build-macos.sh` (universal) · `arm64` · `amd64` · `--dmg` | Xcode CLT: `xcode-select --install` |
-| Linux | `./scripts/build-linux.sh` · `--tar` (archive with a .desktop file) | `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev` (or `-4.0-dev`) |
+| Linux | `./scripts/build-linux.sh` · `--tar` (archive with a .desktop file) · `--deb` (Debian / Ubuntu / Mint package) | `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev` (or `-4.0-dev`) |
 | Windows (on Windows) | `scripts\build-windows.bat` or `powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1 [-Arch arm64] [-Installer]` | NSIS (optional, for the installer) |
 | Windows (from macOS/Linux) | `./scripts/build-windows.sh [amd64\|arm64] [--nsis]` | – (no CGO needed for Windows) |
 | Everything | `./scripts/build-all.sh` – current OS + Windows, artifacts in `build/dist/` | |
@@ -75,6 +75,12 @@ A plain `go run .` does not work – Wails requires build tags.
 
 Backend tests: `go test ./internal/...`.
 
+## Installing on Debian / Ubuntu / Linux Mint
+
+Download `treehemoth_<version>_amd64.deb` from [Releases](https://github.com/arkwlcz/Treehemoth/releases) and double-click it,
+or run `sudo apt install ./treehemoth_<version>_amd64.deb`. The app appears in the application menu and in *Open with* for
+JSON / XML files. Uninstall with `sudo apt remove treehemoth`.
+
 ## Releases & CI
 
 - **CI** (`.github/workflows/ci.yml`) – every push and pull request runs `go vet`, the backend tests and a full Linux build.
@@ -86,7 +92,7 @@ Backend tests: `go test ./internal/...`.
   ```
   When the version in `wails.json` changes on `main` and tag `v1.1.0` does not exist yet, GitHub Actions builds
   macOS (universal `.dmg` + `.zip`), Windows (amd64 installer + portable amd64/arm64 `.exe`) and Linux (amd64/arm64
-  `.tar.gz`), creates the tag and publishes a GitHub Release with the files and `SHA256SUMS.txt`.
+  `.deb` + `.tar.gz`), creates the tag and publishes a GitHub Release with the files and `SHA256SUMS.txt`.
   A version with a suffix (e.g. `1.2.0-beta.1`) is published as a pre-release.
   The workflow can also be started manually: *Actions → Release → Run workflow*.
 

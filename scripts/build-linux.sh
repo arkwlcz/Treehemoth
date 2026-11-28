@@ -2,6 +2,7 @@
 # Build Treehemoth for Linux (native architecture; Wails needs CGO + GTK/WebKit).
 #   ./scripts/build-linux.sh            -> build/bin/Treehemoth
 #   ./scripts/build-linux.sh --tar      -> additionally a .tar.gz with .desktop file and icon
+#   ./scripts/build-linux.sh --deb      -> additionally a .deb package (Debian / Ubuntu / Linux Mint)
 # System packages:
 #   Debian/Ubuntu 24.04+: sudo apt install build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev
 #   Debian/Ubuntu 22.04:  sudo apt install build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.0-dev
@@ -10,9 +11,11 @@
 source "$(dirname "$0")/common.sh"
 
 TAR=0
+DEB=0
 for a in "$@"; do
   case "$a" in
     --tar) TAR=1 ;;
+    --deb) DEB=1 ;;
     *) c_fail "Unknown option: $a" ;;
   esac
 done
@@ -52,21 +55,15 @@ if [ "$TAR" = 1 ]; then
   STAGE="$(mktemp -d)/treehemoth"
   mkdir -p "$STAGE"
   cp "$BIN" "$STAGE/treehemoth"
-  cp "$ROOT/build/appicon.png" "$STAGE/treehemoth.png"
-  cat > "$STAGE/treehemoth.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=Treehemoth File Explorer
-Comment=Explore huge XML and JSON files
-Exec=treehemoth %f
-Icon=treehemoth
-Terminal=false
-Categories=Development;Utility;
-MimeType=application/json;application/xml;text/xml;
-EOF
+  cp "$ROOT/build/linux/icons/256.png" "$STAGE/treehemoth.png"
+  cp "$ROOT/build/linux/treehemoth.desktop" "$STAGE/treehemoth.desktop"
   OUT="$ROOT/build/bin/Treehemoth-${APP_VERSION}-linux-${ARCH}.tar.gz"
   tar -C "$(dirname "$STAGE")" -czf "$OUT" treehemoth
   c_info "Archive: $OUT"
+fi
+
+if [ "$DEB" = 1 ]; then
+  "$ROOT/scripts/package-deb.sh" "$ARCH"
 fi
 
 c_info "Done: $BIN"
